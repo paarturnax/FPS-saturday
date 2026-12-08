@@ -14465,11 +14465,50 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0.89
       objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1761043130}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetHealth
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 9033527708548692908, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+      propertyPath: onHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+--- !u!114 &1761043130 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1300724973293419309, guid: e8d0008d48aed1b4384938c69eaf8d36, type: 3}
+  m_PrefabInstance: {fileID: 1761043129}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39c08bdd4d3796843a6fed361d642be2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1762571693
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15838,6 +15877,7 @@ GameObject:
   - component: {fileID: 1942404586}
   - component: {fileID: 1942404585}
   - component: {fileID: 1942404584}
+  - component: {fileID: 1942404590}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Untagged
@@ -15858,6 +15898,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player: {fileID: 1674075197}
+  explosionFX: {fileID: 4605576148717329213, guid: 2359f6790dca70548aac93b3fd0f3388, type: 3}
+  explosionSound: {fileID: 8300000, guid: 42a54da19caf9974a896a3984a036786, type: 3}
+  damage: 25
 --- !u!195 &1942404585
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -15895,7 +15938,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -15976,6 +16019,37 @@ Transform:
   - {fileID: 309350666}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1942404590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1942404583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb078686275daae40a46e66d930a9193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 50
+  onHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1942404584}
+        m_TargetAssemblyTypeName: EnemyAI, Assembly-CSharp
+        m_MethodName: Die
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &1942590667 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5258241512367921664, guid: 58af03db3677aa64fbd5f4fdb3dd0139, type: 3}

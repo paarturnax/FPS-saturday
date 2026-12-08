@@ -32,7 +32,12 @@ public class PlayerShooting : MonoBehaviour
             bool hasHit = Physics.Raycast(origin, direction, out RaycastHit hit, range);
             if (hasHit)
             {
-                Debug.Log(hit.collider.name);
+                //Debug.Log(hit.collider.name);
+                Health enemy = hit.collider.gameObject.GetComponent<Health>();
+                if (enemy != null)
+                {
+                    enemy.TakeDamage(damage);
+                }
             }
             float drawDistance = hasHit ? hit.distance : range;
             Debug.DrawRay(origin, direction *  drawDistance, hasHit ? Color.red : Color.green, 3f);
